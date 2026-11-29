@@ -1,6 +1,6 @@
 # Push 3 for Logic Pro user manual
 
-For version 0.15.11. Use Ableton Push 3 over USB to play instruments, mix, edit plug-ins, launch Live Loops and program Logic’s Step Sequencer. When you’re done, release Push from the companion and open Ableton Live as usual.
+For version 0.15.14. Use Ableton Push 3 over USB to play instruments, mix, edit plug-ins, launch Live Loops and program Logic’s Step Sequencer. When you’re done, release Push from the companion and open Ableton Live as usual.
 
 [Download the installer](https://github.com/iamcaptaine/Push3Logic-Releases/releases/latest)
 
@@ -28,6 +28,7 @@ You need an Apple silicon Mac with macOS 13 or later, a compatible installation 
 | Logic control surface | Input Port | Output Port |
 | --- | --- | --- |
 | Mackie Control | Push 3 for Logic Pro Control | Push 3 for Logic Pro Feedback |
+| Mackie HUI, for stereo meters | Push 3 for Logic Pro Meter Control | Push 3 for Logic Pro Meter Feedback |
 | Launchpad X, for Live Loops | Push 3 for Logic Pro Loops Control | Push 3 for Logic Pro Loops Feedback |
 
 The Mackie ports appear during connection. The Loops ports appear when you first enter **Session**. The companion picks the matching **Ableton Push 3 User Port** for both hardware directions. Use **Advanced → Push ports** if you have several units or need to choose the pair manually.
@@ -54,7 +55,13 @@ The eight knobs above the screen, called **encoders**, control the eight visible
 | **Duplicate + track button** | Duplicate the track with its settings and content. |
 | **Delete + track button** | Request removal of that track. Review any native Logic dialog before confirming. |
 
-In Volume view each strip shows a continuous vertical signal meter in green, yellow and red alongside a horizontal fader bar and percentage. Both are visible while you adjust the fader. The selected track is highlighted across the entire strip. Pan and Send Level show horizontal value bars. To follow selections made with the mouse, enable **Control surface follows track selection** in Logic’s Control Surfaces settings.
+In Volume view the vertical green, yellow and red meter shows the signal on each track. It rises as soon as Logic reports a peak and falls between peaks. The horizontal bar and percentage show the fader position, even in silence. The selected track is highlighted across the entire strip. Pan and Send Level show horizontal value bars. To follow selections made with the mouse, enable **Control surface follows track selection** in Logic’s Control Surfaces settings.
+
+### Stereo meters
+
+With Push connected, open **Logic Pro → Control Surfaces → Setup → New → Install**. Add **Mackie Designs HUI** in its own row. Set its input to **Push 3 for Logic Pro Meter Control** and output to **Push 3 for Logic Pro Meter Feedback**. Leave **Meter Control** enabled in **Logic Pro → Settings → MIDI → Inputs** so Logic can receive HUI replies. Set instrument tracks you play from Push to **Push 3 for Logic Pro Pads**. The Meter Control port carries a low MIDI note as a heartbeat.
+
+In **Mixer → Volume**, the left and right vertical meters follow the two signals reported by Logic. The horizontal bar shows the track fader. Page and track navigation move the meter bank with the mixer. Some projects send bus assignments in place of track names. The companion then checks the selected strip or the bank’s fader positions. Push shows the single Mackie meter whenever the bank cannot be identified or stereo feedback drops out. Under **Mixer → More mixer options**, check the meter source or click **Align both meters to the first bank** to return to track one.
 
 ### Reset a value
 
@@ -89,7 +96,7 @@ In the Effects slot list, hold **Mute** and press the effect’s screen button t
 | **Note** | Return to instrument pads from Session or another settings view. |
 | **Scale** | Open layout and root settings. Choose Chromatic, Major, Minor or Drums, then use root −/+ or the first encoder to transpose. |
 | **Layout** | Cycle pad layouts. |
-| **Octave Up / Down** | Transpose the instrument pad range by an octave. |
+| **Octave Up / Down** | Transpose the instrument pads by one octave. The Push header shows the note on the bottom-left pad, for example **Pads C2** or **Pads C3**. |
 | **Accent** | Toggle full-velocity notes. |
 | **Repeat** | Retrigger held notes at the selected division and displayed tempo. The companion times the repeats. |
 | Right-hand division buttons | Choose the grid for Repeat and Quantize. Hold **Shift** with the **1/4** button for **1/2**. |
@@ -109,8 +116,9 @@ Velocity, pressure, pitch bend and MPE expression are routed through the compani
 | **Stop Clips** | Stop Logic’s transport. In Session, **Lock + Stop Clips** uses the selected-track stop action. |
 | Tap **Metronome** | Toggle the click. Hold for Metronome Settings. **Shift + tap** toggles Count In. |
 | **Tap Tempo** | Tap twice or more at the desired pace. Turn the Tempo knob for whole BPM or hold **Shift** for tenths. |
-| Turn big **Volume** knob | Adjust speakers connected to Push’s Out 1 and 2. The dB readout follows the knob as you turn. When you stop, the companion reads back the speaker gain and the display returns to its previous view. Select **Ableton Push 3 Audio** as the output device in Logic’s Audio settings to hear Logic through those outputs. |
-| **Shift + turn** / press big **Volume** knob | Adjust Logic’s Stereo Out fader / open Logic’s Mixer. |
+| Press the big **Volume** knob | Cycle through **Push Main Output 1/2 → Push Headphones → Logic Master → Browser Preview → Push Main Output 1/2**. Connecting starts on the speakers. |
+| Turn the big **Volume** knob | Adjust the selected destination. Speakers and headphones show their hardware gain in dB. Master shows the position of Logic’s dedicated Mackie Master fader as a percentage. Browser Preview uses Logic’s preview-player volume and requires Accessibility. Turning the knob can open the Browser and its Loops & One-Shots preview controls. |
+| **Shift + turn** the big **Volume** knob | Adjust Logic’s Stereo Out fader independently of the selected knob destination. |
 | **Fixed Length** | Toggle Cycle. **Shift + Fixed Length** opens bounded Tracks recording settings. |
 | **Automate** | Toggle Touch/Read. **Shift + Automate** requests Read. Hold **Automate** to choose Read, Touch, Latch or Write, or show automation. Erase automation in Logic’s editor. |
 | **Clip** | Open the region controls and Piano Roll. Screen buttons can quantize, repeat, set locators by selection, toggle Cycle or open Steps and Automation. |
