@@ -1,10 +1,11 @@
 # Push 3 for Logic Pro user manual
 
-For version 0.15.14. Use Ableton Push 3 over USB to play instruments, mix, edit plug-ins, launch Live Loops and program Logic’s Step Sequencer. When you’re done, release Push from the companion and open Ableton Live as usual.
+For version 0.15.32. Use Ableton Push 3 over USB to play instruments, mix, edit plug-ins, launch Live Loops and program Logic’s Step Sequencer. When you’re done, release Push from the companion and open Ableton Live as usual.
 
 [Download the installer](https://github.com/iamcaptaine/Push3Logic-Releases/releases/latest)
 
 - [Install and connect](#install-and-connect)
+- [Sound card without Logic](#sound-card-without-logic)
 - [Mixer and resets](#mixer-and-resets)
 - [Smart Controls, instruments and effects](#smart-controls-instruments-and-effects)
 - [Play pads and quantize](#play-pads-and-quantize)
@@ -18,9 +19,9 @@ For version 0.15.14. Use Ableton Push 3 over USB to play instruments, mix, edit 
 
 You need an Apple silicon Mac with macOS 13 or later, a compatible installation of Logic Pro and a Push 3 connected via USB. Put Push in **Control Live** mode, including on standalone models. Use the Apple silicon package from Releases. The package is unsigned and unnotarized, so macOS may require explicit approval to open it.
 
-1. Open **Push 3 for Logic Pro** from Applications. macOS asks for **Accessibility** to operate Logic dialogs and editing controls, and **Screen Recording** to read the Step Sequencer window for pad LEDs. Follow the prompts in **System Settings → Privacy & Security** and relaunch if macOS requests it. Screen Recording can be skipped if you don’t need Step Sequencer pad feedback. The Push display uses USB independently.
-2. In **Manage License…**, choose **Start 15-Day Trial** or enter your Polar license key. The trial starts when you click the button and works offline. The one-time US$39.99 license covers two Macs. First activation requires internet access. Each successful Polar check allows 30 days offline. Connect to the internet to verify again after that. Existing activations need one online check after updating to establish the offline window. Use **Manage License…** or the [Polar Customer Portal](https://polar.sh/airscape-records/portal) to manage activations.
-3. Connect Push. **Overview** shows when the Mac sees its User ports, even before connection. Click **Launch & Connect**. The companion opens Logic if needed, switches Push to User Mode, enables the instrument pads and connects the screen. If prompted, quit Ableton Live so the companion can take over the hardware.
+1. Open **Push 3 for Logic Pro** from Applications. When you choose Logic mode, macOS asks for **Accessibility** to operate Logic dialogs and editing controls, and **Screen Recording** to read visible mixer levels, track icons and Step Sequencer steps for pad LEDs. Follow the prompts in **System Settings → Privacy & Security** and relaunch if macOS requests it. Screen Recording can be skipped if you don’t need finer mixer levels, native icons or Step Sequencer pad feedback. The Push display uses USB independently.
+2. In **Manage License…**, choose **Start 15-Day Trial** or enter your Polar license key. The trial needs internet access to start, then works offline until its original expiry. Reinstalling on the same Mac does not restart the trial. The one-time US$39.99 license covers two Macs. First activation requires internet access. Each successful Polar check allows 30 days offline. Connect to the internet to verify again after that. Existing activations and trials need one online check to migrate. The companion sends a hashed device identifier to the Push license service, along with your key and activation details for paid verification. A clock rollback of more than five minutes requires verification. Use **Manage License…** or the [Polar Customer Portal](https://polar.sh/airscape-records/portal) to manage activations.
+3. Connect Push. **Overview** shows when the Mac sees its User ports, even before connection. Click **Connect to Logic**. The companion opens Logic if needed, switches Push to User Mode, enables the instrument pads and connects the screen. If prompted, quit Ableton Live so the companion can take over the hardware.
 4. Open an existing project or choose one from Logic’s Project Chooser. Locally stored projects are available offline. On first setup, open **Logic Pro → Control Surfaces → Setup**, then **New → Install** and add **Mackie Control**. Click the new surface and set its ports exactly as shown below.
 5. Select a software instrument track. Route **Push 3 for Logic Pro Pads** to it for musical input. Exclude the raw Push User port and the companion Control port from musical input to avoid duplicate notes or stray MIDI.
 6. Press **Play** on Push, turn one of the eight knobs above the screen in **Mixer → Volume**, then press **Note** and play a pad. These checks cover transport, mixer feedback and instrument routing.
@@ -33,7 +34,17 @@ You need an Apple silicon Mac with macOS 13 or later, a compatible installation 
 
 The Mackie ports appear during connection. The Loops ports appear when you first enter **Session**. The companion picks the matching **Ableton Push 3 User Port** for both hardware directions. Use **Advanced → Push ports** if you have several units or need to choose the pair manually.
 
-Click the Dock icon or choose **Show Main Window** from the companion’s menu bar icon to reopen the window. **Overview** shows connection state and a preview of the hardware screen. Use **Mixer**, **Sounds**, **Pads** and **Play & record** during a session. **Setup & help** shows first-run steps and the hardware shortcut guide. **Advanced** contains port selection, display controls, custom button mappings and diagnostics.
+Click the Dock icon or choose **Show Main Window** from the companion’s menu bar icon to reopen the window. **Overview** remembers the last mode you used. Once connected, choose **Push for Logic Pro** or **Sound card only** above the preview to switch. Leaving Logic mode releases held notes. **Overview** shows connection state and a preview of the hardware screen. Use **Mixer**, **Sounds**, **Pads** and **Play & record** during a session. **Setup & help** shows first-run steps and the hardware shortcut guide. **Advanced** contains port selection, display controls, custom button mappings and diagnostics.
+
+## Sound card without Logic
+
+Connect Push by USB in **Control Live** mode. Choose **Use as sound card** on **Overview**. This starts the meters and display and leaves Logic closed if it was closed. Approve microphone and system audio access for the meters when asked. Use **Input controls** or **Output controls** below the preview for quick adjustments. When Push is available, this also connects the hardware knobs. The sidebar opens the same page for on-screen adjustments. The **−** and **+** buttons adjust speakers, headphones, and each analog input in 1 dB steps. Each input has its own **Mute** switch and a digital gain range of 0 to +20 dB. The readings follow the hardware. You can use this page with Logic closed and while Ableton owns the controller.
+
+To use the physical knobs with Logic closed, choose **Use Push knobs** if the knobs are not already connected. Turn the big **Volume** knob for speakers and press it to switch to headphones. The two lit buttons beneath the first and second knobs mark the controls for **Line input 1** and **Line input 2**. Push shows all four gain settings in dB. Press either lit input button to toggle its mute. Blue means unmuted and red means muted. Choose **Release Push** to hand the controller back to Ableton, or **Overview → Connect to Logic** to use the full Logic mappings.
+
+The input gain and mute controls affect the audio arriving from the two analog jacks. For the Line, Instrument, and High preamp settings, use **Setup → Audio** on Push in its native mode.
+
+**Use Push knobs** starts the line-input and playback meters. On first use, allow **Microphone** and **System Audio Recording** when macOS asks. Playback meters require macOS 14.2 or later. The headphone meter follows USB 1/2 by default. If Push is configured for a separate headphone mix, set **Headphone meter source** to **Separate headphone mix (3/4)**. Match this setting to the routing on Push. The horizontal bars show hardware gain.
 
 ## Mixer and resets
 
@@ -55,13 +66,33 @@ The eight knobs above the screen, called **encoders**, control the eight visible
 | **Duplicate + track button** | Duplicate the track with its settings and content. |
 | **Delete + track button** | Request removal of that track. Review any native Logic dialog before confirming. |
 
-In Volume view the vertical green, yellow and red meter shows the signal on each track. It rises as soon as Logic reports a peak and falls between peaks. The horizontal bar and percentage show the fader position, even in silence. The selected track is highlighted across the entire strip. Pan and Send Level show horizontal value bars. To follow selections made with the mouse, enable **Control surface follows track selection** in Logic’s Control Surfaces settings.
+In Volume view the vertical green, yellow and red meter shows the signal on each track. Push smooths the changes between Logic’s readings with a quick rise and a gentler fall. The round white handle on the colored rail beside the meter shows the volume setting even in silence. The number below it shows the track’s fader setting in dB. The companion requests values from Logic and can also read the active project’s Mixer and Tracks windows with Accessibility access. A dash means Logic hasn’t confirmed the current value yet. If a dash persists, show the Mixer in Logic and check Accessibility under Setup & help. Track colors follow the eight screen positions. Both button rows keep their existing track actions. Use **Shift + Mix** to cycle modes.
+
+On macOS 14.2 or later, the companion uses Accessibility and Screen Recording to read the icons in visible Logic track headers and Mixer strips. It keeps small icons in memory for the current bank. Allow a few seconds for icon changes. If a name is ambiguous, a header is hidden or permission is unavailable, Push uses a symbol based on the track name. Unknown names get a waveform. The selected track is highlighted across the entire strip. Pan and Send Level show horizontal value bars. To follow selections made with the mouse, enable **Control surface follows track selection** in Logic’s Control Surfaces settings.
+
+### Push settings and battery
+
+In Logic mode, hold **Shift** and press **Setup**. Turn the knobs above the screen from left to right.
+
+1. **Display** adjusts screen brightness. The app reads the hardware setting when available. **Hardware** means no reading yet.
+2. **Pad / LED** adjusts button and pad brightness separately from the display.
+3. **MPE** keeps per-note expression on or routes notes to a single channel. Release held notes before changing MPE or Slide.
+4. **Velocity** adjusts how hard a strike sounds. Zero preserves the original velocity.
+5. **Pressure** adjusts the response to sustained pressure with MPE enabled. Higher values increase sensitivity.
+6. **Slide** passes per-note timbre changes through to Logic when MPE is on.
+
+These expression settings affect the companion’s MIDI output. Press **Done** under the eighth knob to return. Setup alone keeps the normal shortcuts. The companion remembers your settings. Release Push restores the original brightness values when Push reported them.
+
+The Volume mixer and Sound Card show Push’s own battery reading when available. A plus indicates charging. The seventh settings slot shows the same percentage or a dash when unavailable.
 
 ### Stereo meters
 
+For more detail on macOS 14.2 or later, keep Logic’s Mixer visible with the matching strips in view. The app reads a cropped area of the visible mixer at up to 60 frames per second and uses MIDI when it cannot identify both meter bars. No video is saved. Keep the Track Icon row visible for native mixer artwork.
+
+
 With Push connected, open **Logic Pro → Control Surfaces → Setup → New → Install**. Add **Mackie Designs HUI** in its own row. Set its input to **Push 3 for Logic Pro Meter Control** and output to **Push 3 for Logic Pro Meter Feedback**. Leave **Meter Control** enabled in **Logic Pro → Settings → MIDI → Inputs** so Logic can receive HUI replies. Set instrument tracks you play from Push to **Push 3 for Logic Pro Pads**. The Meter Control port carries a low MIDI note as a heartbeat.
 
-In **Mixer → Volume**, the left and right vertical meters follow the two signals reported by Logic. The horizontal bar shows the track fader. Page and track navigation move the meter bank with the mixer. Some projects send bus assignments in place of track names. The companion then checks the selected strip or the bank’s fader positions. Push shows the single Mackie meter whenever the bank cannot be identified or stereo feedback drops out. Under **Mixer → More mixer options**, check the meter source or click **Align both meters to the first bank** to return to track one.
+In **Mixer → Volume**, the left and right vertical meters follow the two signals reported by Logic. The white handle on the colored vertical rail shows the track fader. Page and track navigation move the meter bank with the mixer. Some projects send bus assignments in place of track names. The companion then checks the selected strip or the bank’s fader positions. Push shows the single Mackie meter whenever the bank cannot be identified or stereo feedback drops out. Under **Mixer → More mixer options**, check the meter source or click **Align both meters to the first bank** to return to track one.
 
 ### Reset a value
 
@@ -117,7 +148,7 @@ Velocity, pressure, pitch bend and MPE expression are routed through the compani
 | Tap **Metronome** | Toggle the click. Hold for Metronome Settings. **Shift + tap** toggles Count In. |
 | **Tap Tempo** | Tap twice or more at the desired pace. Turn the Tempo knob for whole BPM or hold **Shift** for tenths. |
 | Press the big **Volume** knob | Cycle through **Push Main Output 1/2 → Push Headphones → Logic Master → Browser Preview → Push Main Output 1/2**. Connecting starts on the speakers. |
-| Turn the big **Volume** knob | Adjust the selected destination. Speakers and headphones show their hardware gain in dB. Master shows the position of Logic’s dedicated Mackie Master fader as a percentage. Browser Preview uses Logic’s preview-player volume and requires Accessibility. Turning the knob can open the Browser and its Loops & One-Shots preview controls. |
+| Turn the big **Volume** knob | Adjust the selected destination. Speakers and headphones show their hardware gain in dB. Logic Master reads the Master fader’s dB value through Accessibility. Keep Master/VCA visible in Logic’s Mixer. Browser Preview uses Logic’s dB label when available. When Logic supplies only a slider position, **dB rel.** expresses the slider ratio relative to its maximum (0 dB), with silence shown as −∞. This is a calculated reference, not a measured audio level. Turning the knob can open the Browser and its Loops & One-Shots preview controls. |
 | **Shift + turn** the big **Volume** knob | Adjust Logic’s Stereo Out fader independently of the selected knob destination. |
 | **Fixed Length** | Toggle Cycle. **Shift + Fixed Length** opens bounded Tracks recording settings. |
 | **Automate** | Toggle Touch/Read. **Shift + Automate** requests Read. Hold **Automate** to choose Read, Touch, Latch or Write, or show automation. Erase automation in Logic’s editor. |
@@ -130,7 +161,8 @@ Velocity, pressure, pitch bend and MPE expression are routed through the compani
 | **Undo** / **Shift + Undo** | Undo / redo. |
 | **Save** / **Shift + Save** / **Duplicate + Save** | Save / Save As / Save a Copy. |
 | **Set** | Open project shortcuts for Save, Save As, Save a Copy, New, Open and Create Marker. |
-| Jog wheel | Turn to move the playhead. Use its left/right controls for previous/next marker, or press it to open Go To Position. |
+| Jog wheel | Turn clockwise to open the Browser and move down, counterclockwise to move up. Press on a highlighted patch to load it onto the selected track (Command-Return). This can change the current sound. If **Replace on selection** is on, turn the wheel and press during the warning to turn it off. That press only disables Replace. |
+| Jog wheel navigation | Nudge left or right for Back or Forward. Where Logic has no history controls, Push remembers visited categories while the Browser stays open. At the start, left enters categories. Shift + left goes straight to categories. Turn to choose one, then press or nudge right to enter its results. Shift + right focuses results without loading. Requires Accessibility. |
 | **Help** / **Setup** | Show hardware help or setup shortcuts. |
 
 To record a fixed take in Tracks, stop playback, turn Cycle off and start at a bar line. Press **Shift + Fixed Length**, select **1, 2, 4, 8 or 16 bars**, then press Record. Count In can be turned off for a predictable first test. The companion stops recording based on Logic’s reported playhead, so the stop can land slightly after the target. Choose **Off** on the same page to return to regular recording.
@@ -177,11 +209,12 @@ Use **Record** on an empty cell. To record over an occupied cell, set **Rec Mode
 
 1. Click **Switch to Ableton** in the companion, or use **⌘⇧A** with the companion focused.
 2. Wait for the release to finish. The companion sends note-offs, releases its MIDI and USB display connection, and returns Push to Live Mode.
-3. Open Ableton Live. Confirm its native display, pads, buttons and lights respond. To go back to Logic, quit Live normally, then click **Launch & Connect** again.
+3. Open Ableton Live. Confirm its native display, pads, buttons and lights respond. To go back to Logic, quit Live normally, then click **Connect to Logic** again.
 
 ## Updates and troubleshooting
 
-- **Update the app.** When an update appears, click **Download Installer**, then **Install and Relaunch**. The companion releases Push and quits. Approve the macOS administrator prompt to install the update. The updated companion opens from Applications. Click **Launch & Connect** when you’re ready to use Push with Logic again.
+- **Update verification.** Starting with v0.15.32, the companion verifies a separate release signature and the installer checksum for future updates. If verification fails, check your Mac’s date and time and check again. Leave the current version installed if the error continues. Earlier versions only check the download against GitHub’s checksum.
+- **Update the app.** When an update appears, click **Download Installer**, then **Install and Relaunch**. The companion releases Push and quits. Approve the macOS administrator prompt to install the update. The updated companion opens from Applications. Click **Connect to Logic** when you’re ready to use Push with Logic again.
 - **Install manually.** Click **Show Installer**, quit the companion and open the package in Downloads. Use this route when updating from v0.15.10 or earlier. Automatic checks can be turned off in the Software Updates panel.
 - **An update check timed out.** Starting with v0.15.10, the app retries a check or download once after a timeout or a dropped connection. To retry yourself on any version with the updater, open **Push 3 for Logic Pro → Check for Updates…**. Click **Check Again** to look for the release or **Download Installer** to restart a download.
 - **Push is detected but Logic has no feedback.** Check the Mackie input and output against the ports table and confirm Logic’s control surfaces are enabled. Keep the Mackie entry assigned to the companion’s Control and Feedback ports. A leftover test surface is unnecessary for this setup. Keep any separate surface you intentionally use for other gear.
@@ -189,5 +222,5 @@ Use **Record** on an empty cell. To record over an occupied cell, set **Rec Mode
 - **Pads don’t play or play twice.** Press Note, select a software instrument and verify that the track receives the companion Pads source. Remove direct raw Push MIDI from the track’s musical input. Use **Panic** if notes get stuck.
 - **The screen doesn’t connect.** Verify USB and Control Live mode, quit Live if it’s open, then use the screen reconnect control in Advanced. You can use MIDI controls without the screen.
 - **Native actions or Step LEDs stop after an update.** Check Accessibility and Screen Recording for the installed copy and relaunch after approving them. The current signing setup can cause macOS to ask again. Open and expose the actual pattern editor for Step LEDs. Some editing actions depend on Logic’s English menu labels or default key commands.
-- **The hardware was unplugged or the Mac slept.** Reconnect by USB and use **Launch & Connect**. **Advanced → Connection diagnostics** shows which stage has completed.
+- **The hardware was unplugged or the Mac slept.** Reconnect by USB during an active session to resume automatically. After sleep, choose your mode again. **Advanced → Connection diagnostics** shows which stage has completed.
 - **A button behaves differently from the guide.** These are the factory companion mappings. **Advanced → Custom button mappings** offers Learn, Test and Restore Push defaults. Learned mappings override the defaults.
